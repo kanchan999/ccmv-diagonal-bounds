@@ -1,0 +1,12 @@
+read model.lp
+set clocktype 2
+set timelimit 1800
+set threads 1
+set mip tolerances mipgap 0
+set mip tolerances absmipgap 0
+set simplex tolerances feasibility 1e-08
+set mip tolerances integrality 1e-08
+set randomseed 0
+optimize
+write model.sol
+quit

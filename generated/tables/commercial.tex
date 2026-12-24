@@ -1,0 +1,20 @@
+\begin{table}[tbp]
+\centering
+\setlength{\tabcolsep}{3pt}
+\caption{Single-thread comparison at $b=0.1$. Custom times are medians of three optimization times; commercial times are individual solver-reported times, in seconds. A dagger denotes a timeout. C/G gaps are CPLEX/Gurobi termination gaps in percent. All methods return matching incumbent objectives.}
+\label{tab:commercial-baseline}
+\begin{tabular}{rrrrrrrr}
+\toprule
+$n$ & $k$ & M1 & M4 & CPLEX & Gurobi & C gap & G gap \\
+\midrule
+50 & 4 & 0.094 & 0.120 & 1.52 & 1.17 & 0.00 & 0.00 \\
+50 & 6 & 0.122 & 0.120 & 2.75 & 2.73 & 0.00 & 0.00 \\
+50 & 8 & 0.227 & 0.252 & 6.31 & 8.32 & 0.00 & 0.00 \\
+50 & 10 & 0.585 & 0.601 & 13.34 & 11.47 & 0.00 & 0.00 \\
+100 & 4 & 1.63 & 1.88 & 51.22 & 24.01 & 0.00 & 0.00 \\
+100 & 6 & 15.41 & 13.91 & 1016.31 & 202.07 & 0.00 & 0.00 \\
+100 & 8 & 152.08 & 129.20 & 1800.00$^{\dagger}$ & 1800.00$^{\dagger}$ & 4.59 & 2.35 \\
+100 & 10 & 1307.48 & 1025.15 & 1800.00$^{\dagger}$ & 1800.00$^{\dagger}$ & 9.37 & 7.19 \\
+\bottomrule
+\end{tabular}
+\end{table}

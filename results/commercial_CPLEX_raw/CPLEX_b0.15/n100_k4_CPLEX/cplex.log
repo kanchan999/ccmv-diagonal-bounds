@@ -1,0 +1,162 @@
+CPLEX Error  1422: Could not open file 'cplex.log' for writing.
+
+Welcome to IBM(R) ILOG(R) CPLEX(R) Interactive Optimizer Community Edition 22.2.0.0
+  with Simplex, Mixed Integer & Barrier Optimizers
+5725-A06 5725-A29 5724-Y48 5724-Y49 5724-Y54 5724-Y55 5655-Y21
+Copyright IBM Corp. 1988, 2026.  All Rights Reserved.
+
+Type 'help' for a list of available commands.
+Type 'help' followed by a command name for more
+information on commands.
+
+CPLEX> Problem 'model.lp' read.
+Read time = 0.02 sec. (0.62 ticks)
+CPLEX> New value for type of clock used to measure time: 2
+CPLEX> New value for time limit in seconds: 1800
+CPLEX> New value for default parallel thread count: 1
+CPLEX> New value for mixed integer optimality gap tolerance: 0
+CPLEX> New value for absolute mixed integer optimality gap tolerance: 0
+CPLEX> New value for feasibility tolerance: 1e-08
+CPLEX> New value for integrality tolerance: 1e-08
+CPLEX> New value for seed to initialize the random number generator: 0
+CPLEX> Version identifier: 22.2.0.0 | 2026-05-04 | 5dff98e58
+CPXPARAM_Threads                                 1
+CPXPARAM_RandomSeed                              0
+CPXPARAM_Simplex_Tolerances_Feasibility          1e-08
+CPXPARAM_TimeLimit                               1800
+CPXPARAM_MIP_Tolerances_AbsMIPGap                0
+CPXPARAM_MIP_Tolerances_MIPGap                   0
+CPXPARAM_MIP_Tolerances_Integrality              1e-08
+Tried aggregator 1 time.
+MIQP Presolve modified 100 coefficients.
+Reduced MIQP has 3 rows, 200 columns, and 299 nonzeros.
+Reduced MIQP has 100 binaries, 0 generals, 0 SOSs, and 100 indicators.
+Reduced MIQP objective Q matrix has 10000 nonzeros.
+Presolve time = 0.00 sec. (1.07 ticks)
+Probing time = 0.00 sec. (0.03 ticks)
+Tried aggregator 1 time.
+Reduced MIQP has 3 rows, 200 columns, and 299 nonzeros.
+Reduced MIQP has 100 binaries, 0 generals, 0 SOSs, and 100 indicators.
+Reduced MIQP objective Q matrix has 10000 nonzeros.
+Presolve time = 0.00 sec. (0.98 ticks)
+Classifier predicts products in MIQP should be linearized.
+Probing time = 0.00 sec. (0.03 ticks)
+MIP emphasis: balance optimality and feasibility.
+MIP search method: dynamic search.
+Parallel mode: none, using 1 thread.
+Root relaxation solution time = 0.03 sec. (21.28 ticks)
+
+        Nodes                                         Cuts/
+   Node  Left     Objective  IInf  Best Integer    Best Bound    ItCnt     Gap
+
+      0     0        1.1902   100                      1.1902       13         
+*     0+    0                           64.4660        1.1902            98.15%
+      0     2        1.1902   100       64.4660        1.1902       13   98.15%
+Elapsed time = 0.08 sec. (60.02 ticks, tree = 0.01 MB, solutions = 1)
+*     8     8      integral     0        1.6360        1.1902      113   27.25%
+    400   308        1.2676    95        1.6360        1.2676     1329   22.52%
+
+Performing restart 1
+
+Repeating presolve.
+Tried aggregator 1 time.
+Reduced MIQP has 3 rows, 200 columns, and 299 nonzeros.
+Reduced MIQP has 100 binaries, 0 generals, 0 SOSs, and 100 indicators.
+Reduced MIQP objective Q matrix has 10000 nonzeros.
+Presolve time = 0.00 sec. (0.98 ticks)
+Tried aggregator 1 time.
+Reduced MIQP has 3 rows, 200 columns, and 299 nonzeros.
+Reduced MIQP has 100 binaries, 0 generals, 0 SOSs, and 100 indicators.
+Reduced MIQP objective Q matrix has 10000 nonzeros.
+Presolve time = 0.00 sec. (0.98 ticks)
+Represolve time = 0.02 sec. (2.16 ticks)
+    557    19        1.2665    95        1.6360        1.2754     1931   22.05%
+    742   122        1.2287    92        1.6360        1.2754     2802   22.05%
+    955   280        1.3338    93        1.6360        1.2754     3742   22.05%
+   1146   402        1.2938    93        1.6360        1.2754     4331   22.05%
+   1315   483        1.3360    90        1.6360        1.2830     5278   21.58%
+   1493   581        cutoff              1.6360        1.2990     6363   20.60%
+   1686   653        cutoff              1.6360        1.3106     7496   19.89%
+   1862   725        1.3291    86        1.6360        1.3126     8313   19.77%
+   2517  1036        1.3491    87        1.6360        1.3341    11186   18.46%
+Elapsed time = 2.58 sec. (3189.19 ticks, tree = 0.27 MB, solutions = 2)
+   3234  1339        1.3721    94        1.6360        1.3605    15112   16.84%
+   3858  1618        1.4245    91        1.6360        1.3721    17526   16.13%
+   4501  1845        1.5144    79        1.6360        1.3824    20493   15.50%
+   5173  2081        1.3948    92        1.6360        1.3940    23602   14.80%
+   5790  2250        1.4043    90        1.6360        1.4043    26603   14.17%
+   6470  2453        1.4157    82        1.6360        1.4145    30002   13.54%
+   7105  2561        1.4582    86        1.6360        1.4243    33372   12.94%
+   7740  2729        1.4613    82        1.6360        1.4305    35920   12.56%
+   8411  2879        1.4620    81        1.6360        1.4363    39098   12.21%
+   9131  2994        cutoff              1.6360        1.4447    42807   11.70%
+Elapsed time = 9.55 sec. (12757.83 ticks, tree = 0.72 MB, solutions = 2)
+   9769  3140        1.4820    79        1.6360        1.4494    45355   11.41%
+  10432  3309        1.4765    88        1.6360        1.4531    47940   11.18%
+  11090  3423        1.4696    77        1.6360        1.4583    50827   10.86%
+  11756  3592        1.5101    71        1.6360        1.4618    53290   10.65%
+  12450  3724        1.4877    79        1.6360        1.4666    56003   10.36%
+  13111  3792        1.4963    80        1.6360        1.4723    58777   10.01%
+  13770  3886        1.4988    84        1.6360        1.4769    61294    9.73%
+  14427  3973        1.5173    81        1.6360        1.4798    63707    9.55%
+  15052  4012        1.5346    86        1.6360        1.4842    66042    9.28%
+  15694  4081        1.5178    85        1.6360        1.4874    68299    9.08%
+Elapsed time = 15.91 sec. (22316.64 ticks, tree = 0.92 MB, solutions = 2)
+  16342  4118        1.5246    81        1.6360        1.4920    70795    8.80%
+  16968  4152        1.5365    71        1.6360        1.4957    73045    8.58%
+  17587  4212        cutoff              1.6360        1.4987    75063    8.39%
+  18196  4255        1.5365    77        1.6360        1.5017    76979    8.21%
+  18818  4303        1.5445    80        1.6360        1.5048    78876    8.02%
+  19436  4356        1.5233    84        1.6360        1.5078    80669    7.84%
+  20042  4416        1.5105    80        1.6360        1.5105    82364    7.67%
+  20682  4419        1.5264    79        1.6360        1.5148    84479    7.41%
+  21315  4393        1.5628    81        1.6360        1.5185    86503    7.18%
+  21921  4365        1.5781    82        1.6360        1.5218    88321    6.98%
+Elapsed time = 21.78 sec. (31871.20 ticks, tree = 1.12 MB, solutions = 2)
+  22531  4347        1.5338    76        1.6360        1.5251    90009    6.78%
+  23144  4280        1.5853    79        1.6360        1.5300    91905    6.48%
+  23760  4233        1.5329    79        1.6360        1.5329    93548    6.30%
+  24345  4233        1.5458    72        1.6360        1.5353    94930    6.16%
+  24917  4174        1.5608    75        1.6360        1.5381    96377    5.99%
+  25518  4050        1.5972    74        1.6360        1.5416    98002    5.77%
+  26067  4052        1.5885    75        1.6360        1.5437    99057    5.64%
+  26650  3978        1.5799    69        1.6360        1.5469   100465    5.45%
+  27230  3900        1.5841    81        1.6360        1.5498   101754    5.27%
+  27832  3763        1.5980    80        1.6360        1.5535   103224    5.05%
+Elapsed time = 28.53 sec. (41426.50 ticks, tree = 1.00 MB, solutions = 2)
+  28436  3674        1.5790    69        1.6360        1.5570   104563    4.83%
+  29014  3587        1.5719    70        1.6360        1.5595   105639    4.68%
+  29574  3538        1.5887    81        1.6360        1.5616   106616    4.55%
+  30161  3431        1.5762    83        1.6360        1.5645   107745    4.37%
+  30740  3352        1.6261    72        1.6360        1.5672   108763    4.21%
+  31344  3220        1.5855    81        1.6360        1.5708   109836    3.99%
+  31901  3107        1.6140    65        1.6360        1.5731   110713    3.85%
+  32452  2988        1.5874    68        1.6360        1.5755   111518    3.70%
+  33025  2837        1.6131    73        1.6360        1.5784   112415    3.52%
+  33637  2695        cutoff              1.6360        1.5818   113319    3.32%
+Elapsed time = 35.06 sec. (50988.59 ticks, tree = 0.81 MB, solutions = 2)
+  34257  2522        1.5956    72        1.6360        1.5850   114242    3.12%
+  34864  2354        cutoff              1.6360        1.5881   115005    2.93%
+  35474  2162        1.6173    68        1.6360        1.5917   115761    2.71%
+  36148  1861        1.5960    76        1.6360        1.5960   116666    2.44%
+  36833  1555        cutoff              1.6360        1.6006   117447    2.17%
+  37494  1264        cutoff              1.6360        1.6054   118113    1.87%
+  38165   927        1.6274    76        1.6360        1.6106   118695    1.55%
+  38859   551        1.6308    77        1.6360        1.6165   119191    1.19%
+  39521   232        1.6230    81        1.6360        1.6230   119517    0.80%
+
+Root node processing (before b&c):
+  Real time             =    0.08 sec. (60.02 ticks)
+Sequential b&c:
+  Real time             =   41.78 sec. (60261.86 ticks)
+                          ------------
+Total (root+branch&cut) =   41.86 sec. (60321.87 ticks)
+
+Solution pool: 2 solutions saved.
+
+MIP - Integer optimal solution:  Objective =  1.6360417004e+00
+Solution time =   41.86 sec.  Iterations = 119652  Nodes = 40041
+Deterministic time = 60321.88 ticks  (1441.07 ticks/sec)
+
+CPLEX> Incumbent solution written to file 'model.sol'.
+CPLEX> 

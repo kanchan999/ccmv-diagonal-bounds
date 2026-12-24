@@ -1,0 +1,436 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,setspace}
+\usepackage[hidelinks]{hyperref}
+\onehalfspacing
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\thetable}{S\arabic{table}}
+\begin{document}
+\title{Online Supplement\\Diagonal Lower Bounds for Cardinality-Constrained\\Portfolio Optimization: Scaling, Reweighting,\\and Computational Trade-offs}
+\author{Anup \and Yogesh Kumar \and Namita Srivastava \and Kanchan Rajwar}\date{}\maketitle
+This supplement reports the detailed computational records accompanying the
+main paper. A dagger denotes a time-limited search. Root bounds are not
+final global bounds for interrupted searches. All indices refer to the
+supplied file ordering. The repeated four-variant data use MATLAB thread cap
+24; the commercial comparisons use one thread for every method.
+\begin{table}[ht]
+\centering
+\setlength{\tabcolsep}{3pt}
+\caption{Common incumbent objectives and selected supports in the repeated four-variant study. M1, M2 and M4 complete every listed configuration. M3 times out at 100 stocks, $k=10$.}
+\label{tab:s-support}
+\begin{tabular}{lr rp{7.5cm}}
+\toprule
+Dataset & $k$ & Objective & Selected asset indices \\
+\midrule
+Port~1 & 4 & 3.3773542376 & 16, 26, 28, 30 \\
+Port~1 & 6 & 3.1086464366 & 15, 16, 25, 26, 28, 30 \\
+Port~1 & 8 & 2.9141213865 & 1, 10, 16, 25, 26, 28, 29, 30 \\
+Port~2 & 4 & 0.9863480962 & 4, 20, 49, 68 \\
+Port~2 & 6 & 0.8600525754 & 2, 4, 19, 49, 68, 85 \\
+Port~2 & 8 & 0.7822044872 & 2, 4, 12, 19, 49, 51, 68, 85 \\
+Port~3 & 4 & 1.3048933490 & 2, 41, 46, 62 \\
+Port~3 & 6 & 1.1344756036 & 2, 20, 41, 46, 62, 83 \\
+Port~4 & 4 & 0.9677693124 & 45, 47, 62, 64 \\
+Port~4 & 6 & 0.7888721477 & 33, 37, 44, 62, 64, 73 \\
+50 stocks & 4 & 1.7742683006 & 13, 28, 30, 45 \\
+50 stocks & 6 & 1.6265168106 & 13, 28, 30, 34, 44, 45 \\
+50 stocks & 8 & 1.5692067982 & 13, 28, 30, 34, 37, 40, 44, 45 \\
+50 stocks & 10 & 1.5373435378 & 13, 28, 29, 30, 31, 34, 37, 40, 44, 45 \\
+100 stocks & 4 & 1.6360417004 & 30, 38, 76, 88 \\
+100 stocks & 6 & 1.5320085453 & 12, 30, 38, 46, 76, 88 \\
+100 stocks & 8 & 1.4842469575 & 12, 16, 30, 34, 38, 46, 76, 88 \\
+100 stocks & 10 & 1.4460909043 & 12, 24, 30, 34, 37, 38, 46, 76, 88, 95 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\clearpage
+\begin{table}[ht]
+\centering
+\setlength{\tabcolsep}{3pt}
+\caption{Minimum--maximum optimization times in seconds over three repetitions, with MATLAB thread cap 24. The corresponding medians appear in the main paper.}
+\label{tab:s-ranges}
+\begin{tabular}{lrrrrr}
+\toprule
+Dataset & $k$ & M1 & M2 & M3 & M4 \\
+\midrule
+Port~1 & 4 & 0.05--0.07 & 0.07--0.09 & 0.06--0.08 & 0.08--0.09 \\
+Port~1 & 6 & 0.15--0.17 & 0.21--0.22 & 0.21--0.22 & 0.23--0.27 \\
+Port~1 & 8 & 0.20--0.20 & 0.28--0.30 & 0.28--0.31 & 0.33--0.37 \\
+Port~2 & 4 & 3.92--4.11 & 8.09--8.18 & 5.47--6.16 & 8.58--8.68 \\
+Port~2 & 6 & 33.71--35.86 & 58.38--63.50 & 47.93--52.76 & 54.00--61.51 \\
+Port~2 & 8 & 171.67--184.84 & 272.78--303.83 & 241.61--265.39 & 268.47--302.66 \\
+Port~3 & 4 & 18.06--18.30 & 37.74--40.04 & 25.04--29.00 & 42.59--44.61 \\
+Port~3 & 6 & 217.63--243.14 & 351.90--359.21 & 311.92--331.70 & 417.83--419.65 \\
+Port~4 & 4 & 33.30--34.41 & 56.95--72.43 & 46.25--50.99 & 80.29--85.50 \\
+Port~4 & 6 & 346.59--358.08 & 606.96--715.38 & 496.42--523.04 & 673.00--728.39 \\
+50 stocks & 4 & 0.08--0.10 & 0.08--0.10 & 0.10--0.12 & 0.10--0.12 \\
+50 stocks & 6 & 0.11--0.13 & 0.10--0.12 & 0.16--0.18 & 0.12--0.12 \\
+50 stocks & 8 & 0.22--0.25 & 0.21--0.24 & 0.31--0.32 & 0.24--0.26 \\
+50 stocks & 10 & 0.55--0.59 & 0.54--0.58 & 0.72--0.77 & 0.57--0.66 \\
+100 stocks & 4 & 1.39--1.51 & 2.28--2.36 & 2.04--2.23 & 2.19--2.22 \\
+100 stocks & 6 & 14.21--14.24 & 18.57--20.63 & 20.15--20.53 & 14.03--17.19 \\
+100 stocks & 8 & 154.67--160.94 & 183.05--192.97 & 219.02--239.79 & 145.85--167.28 \\
+100 stocks & 10 & 1301.54--1336.40 & 1409.78--1423.79 & 1800.00--1800.00$^{\dagger}$ & 1179.45--1310.25 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\clearpage
+\begin{table}[ht]
+\centering
+\setlength{\tabcolsep}{3pt}
+\caption{Completed node counts, identical across repetitions. The daggered entry is the median number of nodes processed before timeout, not a completed-tree size.}
+\label{tab:s-nodes}
+\begin{tabular}{lrrrrr}
+\toprule
+Dataset & $k$ & M1 & M2 & M3 & M4 \\
+\midrule
+Port~1 & 4 & 401 & 321 & 399 & 321 \\
+Port~1 & 6 & 1,319 & 1,035 & 1,333 & 1,007 \\
+Port~1 & 8 & 1,927 & 1,443 & 1,909 & 1,453 \\
+Port~2 & 4 & 28,287 & 22,239 & 27,317 & 19,041 \\
+Port~2 & 6 & 236,241 & 165,393 & 224,403 & 136,315 \\
+Port~2 & 8 & 1,175,651 & 764,061 & 1,101,371 & 612,659 \\
+Port~3 & 4 & 135,871 & 115,925 & 134,559 & 109,799 \\
+Port~3 & 6 & 1,545,997 & 1,152,663 & 1,520,581 & 1,032,737 \\
+Port~4 & 4 & 240,639 & 212,907 & 238,563 & 204,339 \\
+Port~4 & 6 & 2,349,503 & 1,866,281 & 2,319,885 & 1,744,283 \\
+50 stocks & 4 & 581 & 335 & 579 & 351 \\
+50 stocks & 6 & 859 & 431 & 853 & 419 \\
+50 stocks & 8 & 1,889 & 945 & 1,781 & 895 \\
+50 stocks & 10 & 4,539 & 2,367 & 4,287 & 2,147 \\
+100 stocks & 4 & 8,391 & 4,573 & 8,285 & 3,725 \\
+100 stocks & 6 & 86,363 & 43,061 & 82,871 & 30,231 \\
+100 stocks & 8 & 948,077 & 456,831 & 891,655 & 322,659 \\
+100 stocks & 10 & 7,825,151 & 3,654,187 & 7,091,639$^{\dagger}$ & 2,529,785 \\
+\bottomrule
+\end{tabular}
+\end{table}
+For the time-limited M3 configuration, processed nodes range from 6,761,448 to 7,119,796.
+\clearpage
+\begin{table}[ht]
+\centering
+\setlength{\tabcolsep}{3pt}
+\caption{Root bounds returned by the finite multiplier procedure in the repeated four-variant campaign ($b=0.1$, default tolerance 0.1). These are identical across repetitions at the recorded precision.}
+\label{tab:s-root}
+\begin{tabular}{lrrrrr}
+\toprule
+Dataset & $k$ & M1 & M2 & M3 & M4 \\
+\midrule
+Port~1 & 4 & 2.6856269 & 2.7330530 & 2.6799729 & 2.7624164 \\
+Port~1 & 6 & 2.6276311 & 2.6604739 & 2.6271879 & 2.6856906 \\
+Port~1 & 8 & 2.5894407 & 2.6130598 & 2.5820036 & 2.6265354 \\
+Port~2 & 4 & 0.5323878 & 0.5524593 & 0.5342002 & 0.5726886 \\
+Port~2 & 6 & 0.5261819 & 0.5429557 & 0.5285570 & 0.5615588 \\
+Port~2 & 8 & 0.5216011 & 0.5359409 & 0.5243566 & 0.5532744 \\
+Port~3 & 4 & 0.7170643 & 0.7531211 & 0.7171284 & 0.7599300 \\
+Port~3 & 6 & 0.7108539 & 0.7424201 & 0.7110954 & 0.7487254 \\
+Port~4 & 4 & 0.4194792 & 0.4422734 & 0.4197025 & 0.4470222 \\
+Port~4 & 6 & 0.4162970 & 0.4367739 & 0.4159397 & 0.4399984 \\
+50 stocks & 4 & 1.4809854 & 1.5284822 & 1.4808408 & 1.5296265 \\
+50 stocks & 6 & 1.4659079 & 1.4961186 & 1.4679142 & 1.5001845 \\
+50 stocks & 8 & 1.4544870 & 1.4785468 & 1.4567165 & 1.4827674 \\
+50 stocks & 10 & 1.4458234 & 1.4652174 & 1.4466632 & 1.4671305 \\
+100 stocks & 4 & 1.2455414 & 1.2789831 & 1.2507810 & 1.3257713 \\
+100 stocks & 6 & 1.2371450 & 1.2655141 & 1.2419325 & 1.3041214 \\
+100 stocks & 8 & 1.2316432 & 1.2566883 & 1.2355723 & 1.2814427 \\
+100 stocks & 10 & 1.2276780 & 1.2503276 & 1.2315526 & 1.2733602 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\clearpage
+\begin{table}[ht]
+\centering
+\setlength{\tabcolsep}{3pt}
+\caption{Root comparison using each diagonal's own finite multiplier search. SDP denotes the approximate trace-SDP construction. The main paper gives the common-pool comparison.}
+\label{tab:s-own}
+\begin{tabular}{lrrrrrr}
+\toprule
+Dataset & $k$ & $\Lambda$ & Scaled $\Lambda$ & $K(w)$ & Scaled $K(w)$ & SDP \\
+\midrule
+Port~1 & 4 & 2.68563 & 2.73305 & 2.67997 & 2.76242 & 2.78428 \\
+Port~1 & 6 & 2.62763 & 2.66047 & 2.62719 & 2.68569 & 2.69404 \\
+Port~1 & 8 & 2.58944 & 2.61306 & 2.58200 & 2.62654 & 2.63347 \\
+Port~2 & 4 & 0.53239 & 0.55246 & 0.53420 & 0.57269 & 0.56256 \\
+Port~2 & 6 & 0.52618 & 0.54296 & 0.52856 & 0.56156 & 0.55042 \\
+Port~2 & 8 & 0.52160 & 0.53594 & 0.52436 & 0.55327 & 0.54103 \\
+Port~3 & 4 & 0.71706 & 0.75312 & 0.71713 & 0.75993 & 0.75450 \\
+Port~3 & 6 & 0.71085 & 0.74242 & 0.71110 & 0.74873 & 0.74261 \\
+Port~4 & 4 & 0.41948 & 0.44227 & 0.41970 & 0.44702 & 0.44757 \\
+Port~4 & 6 & 0.41630 & 0.43677 & 0.41594 & 0.44000 & 0.43809 \\
+50 stocks & 4 & 1.48099 & 1.52848 & 1.48084 & 1.52963 & 1.50455 \\
+50 stocks & 6 & 1.46591 & 1.49612 & 1.46791 & 1.50018 & 1.48209 \\
+50 stocks & 8 & 1.45449 & 1.47855 & 1.45672 & 1.48277 & 1.46755 \\
+50 stocks & 10 & 1.44582 & 1.46522 & 1.44666 & 1.46713 & 1.45651 \\
+100 stocks & 4 & 1.24554 & 1.27898 & 1.25078 & 1.32577 & 1.31077 \\
+100 stocks & 6 & 1.23715 & 1.26551 & 1.24193 & 1.30412 & 1.28155 \\
+100 stocks & 8 & 1.23164 & 1.25669 & 1.23557 & 1.28144 & 1.27072 \\
+100 stocks & 10 & 1.22768 & 1.25033 & 1.23155 & 1.27336 & 1.26225 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\clearpage
+\begin{table}[ht]
+\centering
+\setlength{\tabcolsep}{3pt}
+\caption{Recorded root construction costs in seconds, averaged over tested cardinalities within a dataset. Scaled columns include base construction plus scaling. Shared inverse construction is excluded from the four heuristic columns; SDP includes its own linear algebra. These are not end-to-end speed comparisons.}
+\label{tab:s-cost}
+\begin{tabular}{lrrrrr}
+\toprule
+Dataset & $\Lambda$ & Scaled $\Lambda$ & $K(w)$ & Scaled $K(w)$ & SDP \\
+\midrule
+Port~1 & 0.000279 & 0.000743 & 0.000224 & 0.000541 & 0.098587 \\
+Port~2 & 0.000192 & 0.001185 & 0.000420 & 0.001168 & 0.061439 \\
+Port~3 & 0.000061 & 0.000838 & 0.000273 & 0.000901 & 0.055869 \\
+Port~4 & 0.000077 & 0.001043 & 0.000371 & 0.001218 & 0.079532 \\
+50 stocks & 0.000050 & 0.000441 & 0.000164 & 0.000398 & 0.067273 \\
+100 stocks & 0.000047 & 0.000833 & 0.000258 & 0.000809 & 24.249188 \\
+\bottomrule
+\end{tabular}
+\end{table}
+The SDP diagonal is constructed once per dataset and reused across
+cardinalities. Its reported time is consequently repeated, not an average
+of independent SDP solves. All ninety root records report admissibility;
+the numerical Cholesky and eigenvalue checks do not provide an SDP dual
+gap or an exact-arithmetic certificate. Root-search and scoring times are
+not included in this construction table.
+
+Across all repeated M2 runs, scaling time is 43.0\% of total optimization
+time; across M4 runs it is 34.9\%. These are accumulated, instrumented
+routine times. There are 26,640,003 accepted scaling calls and zero
+fallbacks across these two variants in this campaign. Calls can involve more
+than one attempted factorization. The scaling instrumentation is retained
+in the reported algorithm timings.
+\clearpage
+\begin{table}[ht]
+\centering
+\setlength{\tabcolsep}{3pt}
+\caption{Tolerance comparison on the 50-stock panel. Subscripts indicate multiplier tolerance. Iterations are accumulated over bound calls; time is in seconds. Objectives are unchanged at the reported precision.}
+\label{tab:s-tol50}
+\begin{tabular}{rlrrrrrr}
+\toprule
+$k$ & Variant & $N_{0.1}$ & $N_{0.01}$ & $T_{0.1}$ & $T_{0.01}$ & $I_{0.1}$ & $I_{0.01}$ \\
+\midrule
+4 & M1 & 581 & 567 & 0.096 & 0.103 & 408 & 714 \\
+4 & M2 & 335 & 329 & 0.098 & 0.094 & 355 & 497 \\
+4 & M3 & 579 & 567 & 0.131 & 0.147 & 394 & 713 \\
+4 & M4 & 351 & 341 & 0.119 & 0.124 & 386 & 537 \\
+6 & M1 & 859 & 833 & 0.136 & 0.134 & 573 & 1,108 \\
+6 & M2 & 431 & 391 & 0.116 & 0.119 & 325 & 528 \\
+6 & M3 & 853 & 821 & 0.187 & 0.211 & 571 & 1,096 \\
+6 & M4 & 419 & 397 & 0.140 & 0.140 & 312 & 539 \\
+8 & M1 & 1,889 & 1,811 & 0.276 & 0.350 & 1,287 & 2,459 \\
+8 & M2 & 945 & 885 & 0.233 & 0.230 & 643 & 1,206 \\
+8 & M3 & 1,781 & 1,719 & 0.341 & 0.395 & 1,222 & 2,352 \\
+8 & M4 & 895 & 813 & 0.260 & 0.267 & 615 & 1,110 \\
+10 & M1 & 4,539 & 4,479 & 0.641 & 0.737 & 3,142 & 6,133 \\
+10 & M2 & 2,367 & 2,271 & 0.571 & 0.605 & 1,637 & 3,136 \\
+10 & M3 & 4,287 & 4,195 & 0.839 & 0.923 & 2,981 & 5,806 \\
+10 & M4 & 2,147 & 2,023 & 0.665 & 0.706 & 1,496 & 2,808 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\clearpage
+\begin{table}[ht]
+\centering
+\setlength{\tabcolsep}{3pt}
+\caption{Tolerance comparison on the 100-stock panel. Subscripts indicate multiplier tolerance. Iterations are accumulated over bound calls; time is in seconds. Objectives are unchanged at the reported precision.}
+\label{tab:s-tol100}
+\begin{tabular}{rlrrrrrr}
+\toprule
+$k$ & Variant & $N_{0.1}$ & $N_{0.01}$ & $T_{0.1}$ & $T_{0.01}$ & $I_{0.1}$ & $I_{0.01}$ \\
+\midrule
+4 & M1 & 8,391 & 8,185 & 1.54 & 1.80 & 4,774 & 9,314 \\
+4 & M2 & 4,573 & 4,479 & 2.32 & 2.39 & 4,038 & 5,680 \\
+4 & M3 & 8,285 & 8,031 & 2.21 & 2.43 & 4,716 & 9,146 \\
+4 & M4 & 3,725 & 3,687 & 2.20 & 2.30 & 3,903 & 5,468 \\
+6 & M1 & 86,363 & 83,945 & 15.63 & 17.91 & 50,405 & 97,943 \\
+6 & M2 & 43,061 & 39,519 & 21.06 & 20.74 & 26,012 & 46,193 \\
+6 & M3 & 82,871 & 80,235 & 21.70 & 24.25 & 48,434 & 93,756 \\
+6 & M4 & 30,231 & 27,715 & 17.29 & 16.75 & 22,655 & 33,491 \\
+8 & M1 & 948,077 & 925,525 & 168.62 & 192.26 & 561,965 & 1,096,415 \\
+8 & M2 & 456,831 & 421,653 & 207.98 & 213.26 & 270,831 & 499,148 \\
+8 & M3 & 891,655 & 866,815 & 249.49 & 271.27 & 529,267 & 1,028,467 \\
+8 & M4 & 322,659 & 287,895 & 180.03 & 171.08 & 193,621 & 339,960 \\
+10 & M1 & 7,825,151 & 7,671,273 & 1474.79 & 1701.25 & 4,687,606 & 9,176,938 \\
+10 & M2 & 3,654,187 & 3,421,459 & 1685.14 & 1701.05 & 2,184,869 & 4,085,290 \\
+10 & M3 & 6,589,332$^{\dagger}$ & 5,914,654$^{\dagger}$ & 1800.00$^{\dagger}$ & 1800.00$^{\dagger}$ & 3,913,145 & 6,979,497 \\
+10 & M4 & 2,529,785 & 2,289,735 & 1233.61 & 1292.01 & 1,511,825 & 2,729,979 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\clearpage
+\begin{table}[ht]
+\centering
+\setlength{\tabcolsep}{3pt}
+\caption{Single-thread comparison at $b=0.05$. Custom times are medians of three runs; CPLEX and Gurobi times are individual solver times. C/G gaps are percentage termination gaps.}
+\label{tab:s-target005}
+\begin{tabular}{rrrrrrrr}
+\toprule
+$n$ & $k$ & M1 & M4 & CPLEX & Gurobi & C gap & G gap \\
+\midrule
+50 & 4 & 0.098 & 0.120 & 1.27 & 0.74 & 0.00 & 0.00 \\
+50 & 6 & 0.115 & 0.132 & 2.52 & 2.12 & 0.00 & 0.00 \\
+50 & 8 & 0.226 & 0.252 & 4.95 & 6.30 & 0.00 & 0.00 \\
+50 & 10 & 0.652 & 0.609 & 10.72 & 11.34 & 0.00 & 0.00 \\
+100 & 4 & 1.60 & 1.87 & 35.84 & 16.36 & 0.00 & 0.00 \\
+100 & 6 & 16.61 & 13.64 & 848.28 & 143.62 & 0.00 & 0.00 \\
+100 & 8 & 156.85 & 127.78 & 1800.02$^{\dagger}$ & 1800.00$^{\dagger}$ & 4.17 & 1.02 \\
+100 & 10 & 1315.34 & 1011.73 & 1800.02$^{\dagger}$ & 1800.00$^{\dagger}$ & 8.88 & 6.66 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[ht]
+\centering
+\setlength{\tabcolsep}{3pt}
+\caption{Single-thread comparison at $b=0.15$. Custom times are medians of three runs; CPLEX and Gurobi times are individual solver times. C/G gaps are percentage termination gaps.}
+\label{tab:s-target015}
+\begin{tabular}{rrrrrrrr}
+\toprule
+$n$ & $k$ & M1 & M4 & CPLEX & Gurobi & C gap & G gap \\
+\midrule
+50 & 4 & 0.086 & 0.124 & 1.30 & 0.87 & 0.00 & 0.00 \\
+50 & 6 & 0.105 & 0.127 & 2.30 & 2.21 & 0.00 & 0.00 \\
+50 & 8 & 0.287 & 0.267 & 4.98 & 6.40 & 0.00 & 0.00 \\
+50 & 10 & 0.577 & 0.611 & 10.48 & 11.39 & 0.00 & 0.00 \\
+100 & 4 & 1.60 & 1.80 & 41.86 & 17.22 & 0.00 & 0.00 \\
+100 & 6 & 14.01 & 13.60 & 799.95 & 145.93 & 0.00 & 0.00 \\
+100 & 8 & 156.81 & 127.54 & 1800.02$^{\dagger}$ & 1800.00$^{\dagger}$ & 3.38 & 0.60 \\
+100 & 10 & 1294.36 & 1013.01 & 1800.02$^{\dagger}$ & 1800.00$^{\dagger}$ & 8.81 & 6.52 \\
+\bottomrule
+\end{tabular}
+\end{table}
+Objectives and supports coincide with the stock rows in Table~S1.
+The requested commercial relative and absolute gaps are zero. For completed
+CPLEX runs, the zero gap follows from the logged integer-optimal status;
+the raw parser leaves the corresponding gap fields missing. Time-limited
+CPLEX gaps above use the rounded percentages printed in its logs. Matching
+incumbents do not establish that a time-limited solver certified optimality.
+\clearpage
+\begin{table}[ht]
+\centering
+\setlength{\tabcolsep}{3pt}
+\caption{Single-thread custom repetition ranges at $b=0.1$, in seconds, and exact node counts. All three repetitions complete for each entry. Medians appear in the main paper.}
+\label{tab:s-single-ranges}
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & $k$ & M1 range & M4 range & M1 nodes & M4 nodes \\
+\midrule
+50 & 4 & 0.089--0.107 & 0.114--0.140 & 581 & 351 \\
+50 & 6 & 0.114--0.151 & 0.118--0.147 & 859 & 419 \\
+50 & 8 & 0.223--0.263 & 0.243--0.271 & 1,889 & 895 \\
+50 & 10 & 0.572--0.658 & 0.594--0.616 & 4,539 & 2,147 \\
+100 & 4 & 1.546--1.643 & 1.862--1.897 & 8,391 & 3,725 \\
+100 & 6 & 14.968--15.574 & 13.748--14.402 & 86,363 & 30,231 \\
+100 & 8 & 151.765--159.102 & 128.349--137.029 & 948,077 & 322,659 \\
+100 & 10 & 1281.403--1349.999 & 1010.921--1053.482 & 7,825,151 & 2,529,785 \\
+\bottomrule
+\end{tabular}
+\end{table}
+A check independent of the recorded match flags compares the 144
+single-thread rows with the original CSVs. Every node count is identical,
+and every objective agrees at the recorded decimal precision. All forty-eight
+reported medians equal those recomputed from their three repetitions.
+These observations concern the tested runs, not all machines or thread settings.
+
+Solving the continuous portfolio problem on the recorded supports reproduces
+the 344 original custom records (repeated, tolerance and additional-target
+experiments) within $4.8\times10^{-11}$ in objective. Re-evaluating the sixteen
+saved additional-target CPLEX portfolios gives maximum objective discrepancy
+$2.3\times10^{-15}$, budget residual below $3.4\times10^{-16}$, and no return
+or cardinality violation at the checks' numerical tolerance. These checks
+validate incumbents, not every lower bound or pruning decision.
+
+The eight stock portfolios have returns between 0.168760 and 0.207018
+in input units. Thus all three tested targets are below their attained
+returns. Time-limited node counts from the original additional-target
+campaign are not interpreted as complete trees or as evidence of an
+invariant search tree across targets.
+
+\clearpage
+\section*{Root-gap and timing diagnostics}
+These diagnostics use the existing records. Let $U$ be the common feasible
+incumbent, $B_{\mathrm{M1}},B_{\mathrm{M4}}$ the evaluated root bounds, and $N_{\mathrm{M1}},N_{\mathrm{M4}}$ the completed
+node counts. Define $G_{\mathrm{M1}}=100(U-B_{\mathrm{M1}})/U$ and
+$\mathrm{GC}_{\mathrm{M4}}=100(B_{\mathrm{M4}}-B_{\mathrm{M1}})/(U-B_{\mathrm{M1}})$. All denominators below are positive.
+\begin{table}[ht]\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Actual four-variant root-search diagnostics, from the same records as Tables S1, S3, and S4. $G_{\mathrm{M1}}$ and $\mathrm{GC}_{\mathrm{M4}}$ are percentages; values are computed before rounding.}
+\label{tab:s-root-gap}
+\begin{tabular}{lrrrrrrr}\toprule
+Dataset & $k$ & $U$ & $B_{\mathrm{M1}}$ & $B_{\mathrm{M4}}$ & $G_{\mathrm{M1}}$ & $\mathrm{GC}_{\mathrm{M4}}$ & $N_{\mathrm{M4}}/N_{\mathrm{M1}}$ \\
+\midrule
+Port~1 & 4 & 3.3774 & 2.6856 & 2.7624 & 20.5 & 11.1 & 0.800 \\
+Port~1 & 6 & 3.1086 & 2.6276 & 2.6857 & 15.5 & 12.1 & 0.763 \\
+Port~1 & 8 & 2.9141 & 2.5894 & 2.6265 & 11.1 & 11.4 & 0.754 \\
+Port~2 & 4 & 0.9863 & 0.5324 & 0.5727 & 46.0 & 8.9 & 0.673 \\
+Port~2 & 6 & 0.8601 & 0.5262 & 0.5616 & 38.8 & 10.6 & 0.577 \\
+Port~2 & 8 & 0.7822 & 0.5216 & 0.5533 & 33.3 & 12.2 & 0.521 \\
+Port~3 & 4 & 1.3049 & 0.7171 & 0.7599 & 45.0 & 7.3 & 0.808 \\
+Port~3 & 6 & 1.1345 & 0.7109 & 0.7487 & 37.3 & 8.9 & 0.668 \\
+Port~4 & 4 & 0.9678 & 0.4195 & 0.4470 & 56.7 & 5.0 & 0.849 \\
+Port~4 & 6 & 0.7889 & 0.4163 & 0.4400 & 47.2 & 6.4 & 0.742 \\
+50 stocks & 4 & 1.7743 & 1.4810 & 1.5296 & 16.5 & 16.6 & 0.604 \\
+50 stocks & 6 & 1.6265 & 1.4659 & 1.5002 & 9.9 & 21.3 & 0.488 \\
+50 stocks & 8 & 1.5692 & 1.4545 & 1.4828 & 7.3 & 24.7 & 0.474 \\
+50 stocks & 10 & 1.5373 & 1.4458 & 1.4671 & 6.0 & 23.3 & 0.473 \\
+100 stocks & 4 & 1.6360 & 1.2455 & 1.3258 & 23.9 & 20.5 & 0.444 \\
+100 stocks & 6 & 1.5320 & 1.2371 & 1.3041 & 19.2 & 22.7 & 0.350 \\
+100 stocks & 8 & 1.4842 & 1.2316 & 1.2814 & 17.0 & 19.7 & 0.340 \\
+100 stocks & 10 & 1.4461 & 1.2277 & 1.2734 & 15.1 & 20.9 & 0.323 \\
+\bottomrule\end{tabular}\end{table}
+Across these eighteen configurations, Pearson correlation with
+$\log(N_{\mathrm{M4}}/N_{\mathrm{M1}})$ is $-0.838$ for $\mathrm{GC}_{\mathrm{M4}}$, compared with $0.105$ for
+$(B_{\mathrm{M4}}-B_{\mathrm{M1}})/B_{\mathrm{M1}}$. Using the independently evaluated common-pool bounds
+underlying Figure~4 gives $-0.861$ and $0.196$, respectively. Figure~4
+and this table therefore have different multiplier protocols. The six
+underlying dataset families are reused across cardinalities, and branching
+can change across variants; these associations are descriptive, not causal.
+\clearpage
+\begin{table}[ht]\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Sensitivity of median-time aggregation relative to M1. The first two columns use the same seventeen configurations completed by every variant. The final column uses the ten of those configurations whose M1 median is at least one second.}
+\label{tab:s-time-sensitivity}
+\begin{tabular}{lrrr}\toprule
+Variant & Unshifted & 10-second shift & $T_{\mathrm{M1}}\geq1$ s \\
+\midrule
+M2 & 1.4343 & 1.2570 & 1.7152 \\
+M3 & 1.3731 & 1.1532 & 1.3993 \\
+M4 & 1.5244 & 1.2678 & 1.7302 \\
+\bottomrule\end{tabular}\end{table}
+The shifted ratio is
+$\exp\{|\mathcal C|^{-1}\sum_{c\in\mathcal C}
+\log[(\widetilde T_{M,c}+10)/(\widetilde T_{\mathrm{M1},c}+10)]\}$.
+The shift is ten seconds in both numerator and denominator. It reduces
+the influence of very short runs and is a descriptive sensitivity choice;
+it does not replace the unshifted comparison. The subset column uses the
+unshifted formula. None of these comparisons treats a timeout as a
+completed solve.
+\begin{table}[ht]\centering\small\setlength{\tabcolsep}{3pt}
+\caption{Returns and minimum return slack in the saved support reconstructions. Repeated records do not add independent portfolios. Port 1--4 use target 0.1; stock records include targets 0.05, 0.1, and 0.15.}
+\label{tab:s-return-slack}
+\begin{tabular}{lrrr}\toprule
+Dataset & Minimum return & Maximum return & Minimum slack \\
+\midrule
+Port~1 & 0.226878 & 0.254835 & 0.126878 \\
+Port~2 & 0.177152 & 0.193995 & 0.077152 \\
+Port~3 & 0.258218 & 0.311271 & 0.158218 \\
+Port~4 & 0.165291 & 0.223985 & 0.065291 \\
+50 stocks & 0.168760 & 0.200357 & 0.018760 \\
+100 stocks & 0.187974 & 0.207018 & 0.037974 \\
+\bottomrule\end{tabular}\end{table}
+All reported portfolios have positive slack. This observation
+concerns the recorded supports and targets; it establishes neither that
+the return multiplier is zero at every branch-and-bound node nor global
+equivalence to the problem with the return constraint deleted.
+
+\section*{Code, data, and reproduction}
+The code and recorded results accompanying this paper are available at
+\url{https://github.com/kanchan999/ccmv-diagonal-bounds}.
+The \href{https://github.com/kanchan999/ccmv-diagonal-bounds/releases/tag/paper}{paper archive}
+contains the files used for the reported results.
+The repository contains MATLAB sources, benchmark inputs, recorded results,
+and available commercial logs. Its README gives commands to verify the
+records and regenerate the tables and figures without new optimization
+runs; \texttt{docs/EVIDENCE.md} identifies missing baseline commercial logs.
+Xu et al.'s original code and data are at
+\url{https://github.com/INFORMSJoC/2022.0344}; their attribution and GPL-3.0
+license are retained.
+\end{document}

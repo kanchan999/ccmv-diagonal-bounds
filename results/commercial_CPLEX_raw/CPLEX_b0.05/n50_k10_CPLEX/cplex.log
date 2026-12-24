@@ -1,0 +1,111 @@
+CPLEX Error  1422: Could not open file 'cplex.log' for writing.
+
+Welcome to IBM(R) ILOG(R) CPLEX(R) Interactive Optimizer Community Edition 22.2.0.0
+  with Simplex, Mixed Integer & Barrier Optimizers
+5725-A06 5725-A29 5724-Y48 5724-Y49 5724-Y54 5724-Y55 5655-Y21
+Copyright IBM Corp. 1988, 2026.  All Rights Reserved.
+
+Type 'help' for a list of available commands.
+Type 'help' followed by a command name for more
+information on commands.
+
+CPLEX> Problem 'model.lp' read.
+Read time = 0.02 sec. (0.15 ticks)
+CPLEX> New value for type of clock used to measure time: 2
+CPLEX> New value for time limit in seconds: 1800
+CPLEX> New value for default parallel thread count: 1
+CPLEX> New value for mixed integer optimality gap tolerance: 0
+CPLEX> New value for absolute mixed integer optimality gap tolerance: 0
+CPLEX> New value for feasibility tolerance: 1e-08
+CPLEX> New value for integrality tolerance: 1e-08
+CPLEX> New value for seed to initialize the random number generator: 0
+CPLEX> Version identifier: 22.2.0.0 | 2026-05-04 | 5dff98e58
+CPXPARAM_Threads                                 1
+CPXPARAM_RandomSeed                              0
+CPXPARAM_Simplex_Tolerances_Feasibility          1e-08
+CPXPARAM_TimeLimit                               1800
+CPXPARAM_MIP_Tolerances_AbsMIPGap                0
+CPXPARAM_MIP_Tolerances_MIPGap                   0
+CPXPARAM_MIP_Tolerances_Integrality              1e-08
+Tried aggregator 1 time.
+MIQP Presolve modified 50 coefficients.
+Reduced MIQP has 3 rows, 100 columns, and 149 nonzeros.
+Reduced MIQP has 50 binaries, 0 generals, 0 SOSs, and 50 indicators.
+Reduced MIQP objective Q matrix has 2500 nonzeros.
+Presolve time = 0.00 sec. (0.31 ticks)
+Probing time = 0.00 sec. (0.01 ticks)
+Tried aggregator 1 time.
+Reduced MIQP has 3 rows, 100 columns, and 149 nonzeros.
+Reduced MIQP has 50 binaries, 0 generals, 0 SOSs, and 50 indicators.
+Reduced MIQP objective Q matrix has 2500 nonzeros.
+Presolve time = 0.00 sec. (0.27 ticks)
+Classifier predicts products in MIQP should be linearized.
+Probing time = 0.00 sec. (0.01 ticks)
+MIP emphasis: balance optimality and feasibility.
+MIP search method: dynamic search.
+Parallel mode: none, using 1 thread.
+Root relaxation solution time = 0.01 sec. (3.92 ticks)
+
+        Nodes                                         Cuts/
+   Node  Left     Objective  IInf  Best Integer    Best Bound    ItCnt     Gap
+
+      0     0        1.4098    50                      1.4098       11         
+*     0+    0                           11.1361        1.4098            87.34%
+      0     2        1.4098    50       11.1361        1.4098       11   87.34%
+Elapsed time = 0.05 sec. (12.57 ticks, tree = 0.01 MB, solutions = 1)
+*    10+   10                            1.7573        1.4098            19.78%
+*    20    20      integral     0        1.5740        1.4194       61    9.82%
+*    22    20      integral     0        1.5676        1.4194      101    9.45%
+*    24    20      integral     0        1.5622        1.4194      140    9.14%
+*    26    19      integral     0        1.5496        1.4194      178    8.40%
+*   414   247      integral     0        1.5471        1.4366      690    7.14%
+*   514+  251                            1.5373        1.4388             6.41%
+
+Performing restart 1
+
+Repeating presolve.
+Tried aggregator 1 time.
+Reduced MIQP has 3 rows, 100 columns, and 149 nonzeros.
+Reduced MIQP has 50 binaries, 0 generals, 0 SOSs, and 50 indicators.
+Reduced MIQP objective Q matrix has 2500 nonzeros.
+Presolve time = 0.00 sec. (0.27 ticks)
+Tried aggregator 1 time.
+Reduced MIQP has 3 rows, 100 columns, and 149 nonzeros.
+Reduced MIQP has 50 binaries, 0 generals, 0 SOSs, and 50 indicators.
+Reduced MIQP objective Q matrix has 2500 nonzeros.
+Presolve time = 0.00 sec. (0.27 ticks)
+Represolve time = 0.00 sec. (0.78 ticks)
+   1434   146        1.4442    36        1.5373        1.4498     1874    5.70%
+   2026   372        1.4464    39        1.5373        1.4498     2773    5.70%
+   2601   578        1.4666    33        1.5373        1.4529     3554    5.49%
+   3185   777        1.5004    39        1.5373        1.4611     4431    4.96%
+   5463  1427        1.4980    38        1.5373        1.4785     7313    3.83%
+Elapsed time = 1.75 sec. (1995.23 ticks, tree = 0.30 MB, solutions = 8)
+   7709  1976        1.5307    43        1.5373        1.4891     9792    3.14%
+   9972  2343        1.5000    37        1.5373        1.4955    11995    2.72%
+  11736  2574        1.5153    35        1.5373        1.4998    13716    2.44%
+  13958  2727        1.5092    32        1.5373        1.5049    15569    2.11%
+  16241  2850        1.5187    31        1.5373        1.5087    17396    1.87%
+  18498  2775        1.5239    39        1.5373        1.5130    19045    1.59%
+  20768  2632        1.5167    37        1.5373        1.5167    20512    1.34%
+  23026  2358        1.5204    38        1.5373        1.5198    21805    1.14%
+  25291  2010        cutoff              1.5373        1.5232    22923    0.92%
+  27624  1546        cutoff              1.5373        1.5269    23729    0.68%
+Elapsed time = 9.42 sec. (11536.34 ticks, tree = 0.41 MB, solutions = 8)
+  30196   792        1.5321    35        1.5373        1.5316    24325    0.37%
+
+Root node processing (before b&c):
+  Real time             =    0.03 sec. (12.57 ticks)
+Sequential b&c:
+  Real time             =   10.69 sec. (13072.38 ticks)
+                          ------------
+Total (root+branch&cut) =   10.72 sec. (13084.95 ticks)
+
+Solution pool: 8 solutions saved.
+
+MIP - Integer optimal solution:  Objective =  1.5373435378e+00
+Solution time =   10.72 sec.  Iterations = 24598  Nodes = 32058
+Deterministic time = 13084.95 ticks  (1220.72 ticks/sec)
+
+CPLEX> Incumbent solution written to file 'model.sol'.
+CPLEX> 

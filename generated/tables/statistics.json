@@ -1,0 +1,95 @@
+{
+  "four_mode": {
+    "1": {
+      "node_ratio": 1.0,
+      "time_ratio": 1.0,
+      "completed_configs": 18,
+      "fewer_nodes": 0,
+      "faster": 0
+    },
+    "2": {
+      "node_ratio": 0.6545649059432769,
+      "time_ratio": 1.4342894083361983,
+      "completed_configs": 18,
+      "fewer_nodes": 17,
+      "faster": 4
+    },
+    "3": {
+      "node_ratio": 0.9741735504037979,
+      "time_ratio": 1.3731467928912198,
+      "completed_configs": 17,
+      "fewer_nodes": 16,
+      "faster": 0
+    },
+    "4": {
+      "node_ratio": 0.5852490403035255,
+      "time_ratio": 1.5243750296244523,
+      "completed_configs": 18,
+      "fewer_nodes": 17,
+      "faster": 1
+    }
+  },
+  "all18_M1_M2_M4": {
+    "2": {
+      "Nodes": 0.6423995605874515,
+      "OptTime": 1.4109769099175682
+    },
+    "4": {
+      "Nodes": 0.5662670290841423,
+      "OptTime": 1.4798367631488683
+    }
+  },
+  "scaling_diagnostics": {
+    "2": {
+      "ScaleCalls": 14840907.0,
+      "ScaleAttempts": 17025966.0,
+      "ScaleAccepted": 14840907.0,
+      "ScaleFallbacks": 0.0,
+      "ScaleTime": 4027.564229,
+      "Nodes": 25394994.0,
+      "OptTime": 9366.107455,
+      "RejectedTrials": 2185059,
+      "TrialsPerCall": 1.147232173882634,
+      "CallsPerProcessedNode": 0.5844028551453881
+    },
+    "4": {
+      "ScaleCalls": 11799096.0,
+      "ScaleAttempts": 12872985.0,
+      "ScaleAccepted": 11799096.0,
+      "ScaleFallbacks": 0.0,
+      "ScaleTime": 3150.844098,
+      "Nodes": 20256498.0,
+      "OptTime": 9019.672158,
+      "RejectedTrials": 1073889,
+      "TrialsPerCall": 1.0910145150103026,
+      "CallsPerProcessedNode": 0.5824844946051385
+    }
+  },
+  "tolerance": {
+    "1": {
+      "Nodes": 0.9743605309646417,
+      "OptTime": 1.1331868349095575,
+      "MultIters": 1.9174740447384016
+    },
+    "2": {
+      "Nodes": 0.9423513381130574,
+      "OptTime": 1.0094797432981306,
+      "MultIters": 1.7017936551756092
+    },
+    "3": {
+      "Nodes": 0.9707197369633754,
+      "OptTime": 1.115650340010863,
+      "MultIters": 1.916568611875943
+    },
+    "4": {
+      "Nodes": 0.9336455555788878,
+      "OptTime": 1.0178700783139567,
+      "MultIters": 1.644400912975993
+    }
+  },
+  "counts": {
+    "four_mode": 216,
+    "single_thread": 144,
+    "common_completed": 17
+  }
+}

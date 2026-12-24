@@ -1,0 +1,63 @@
+\begin{table}[tbp]
+\centering
+\small\setstretch{1.0}\setlength{\tabcolsep}{4pt}
+\caption{Node counts and median optimization times over three repetitions with MATLAB thread cap 24. Explicit metric rows identify each configuration. A dagger denotes a timeout in every repetition; its node count is the median number processed before termination, not a complete tree.}
+\label{tab:runtime-all}
+\begin{tabular}{lrlrrrr}\toprule
+Dataset & $k$ & Metric & M1 & M2 & M3 & M4 \\
+\midrule
+Port~1 & 4 & Nodes & 401 & 321 & 399 & 321 \\
+ &  & Time (s) & 0.053 & 0.075 & 0.065 & 0.082 \\
+\addlinespace[3pt]
+Port~1 & 6 & Nodes & 1,319 & 1,035 & 1,333 & 1,007 \\
+ &  & Time (s) & 0.161 & 0.213 & 0.206 & 0.244 \\
+\addlinespace[3pt]
+Port~1 & 8 & Nodes & 1,927 & 1,443 & 1,909 & 1,453 \\
+ &  & Time (s) & 0.196 & 0.290 & 0.304 & 0.341 \\
+\addlinespace[3pt]
+Port~2 & 4 & Nodes & 28,287 & 22,239 & 27,317 & 19,041 \\
+ &  & Time (s) & 3.95 & 8.10 & 5.55 & 8.65 \\
+\addlinespace[3pt]
+Port~2 & 6 & Nodes & 236,241 & 165,393 & 224,403 & 136,315 \\
+ &  & Time (s) & 33.85 & 63.33 & 48.08 & 56.25 \\
+\addlinespace[3pt]
+Port~2 & 8 & Nodes & 1,175,651 & 764,061 & 1,101,371 & 612,659 \\
+ &  & Time (s) & 182.68 & 284.55 & 247.01 & 297.05 \\
+\addlinespace[3pt]
+Port~3 & 4 & Nodes & 135,871 & 115,925 & 134,559 & 109,799 \\
+ &  & Time (s) & 18.15 & 39.03 & 25.42 & 44.53 \\
+\addlinespace[3pt]
+Port~3 & 6 & Nodes & 1,545,997 & 1,152,663 & 1,520,581 & 1,032,737 \\
+ &  & Time (s) & 231.48 & 356.59 & 314.08 & 417.84 \\
+\addlinespace[3pt]
+Port~4 & 4 & Nodes & 240,639 & 212,907 & 238,563 & 204,339 \\
+ &  & Time (s) & 34.00 & 70.92 & 46.29 & 83.44 \\
+\addlinespace[3pt]
+Port~4 & 6 & Nodes & 2,349,503 & 1,866,281 & 2,319,885 & 1,744,283 \\
+ &  & Time (s) & 357.44 & 712.72 & 498.56 & 716.20 \\
+\addlinespace[3pt]
+50 stocks & 4 & Nodes & 581 & 335 & 579 & 351 \\
+ &  & Time (s) & 0.090 & 0.082 & 0.114 & 0.106 \\
+\addlinespace[3pt]
+50 stocks & 6 & Nodes & 859 & 431 & 853 & 419 \\
+ &  & Time (s) & 0.111 & 0.103 & 0.164 & 0.117 \\
+\addlinespace[3pt]
+50 stocks & 8 & Nodes & 1,889 & 945 & 1,781 & 895 \\
+ &  & Time (s) & 0.240 & 0.222 & 0.317 & 0.242 \\
+\addlinespace[3pt]
+50 stocks & 10 & Nodes & 4,539 & 2,367 & 4,287 & 2,147 \\
+ &  & Time (s) & 0.565 & 0.549 & 0.725 & 0.598 \\
+\addlinespace[3pt]
+100 stocks & 4 & Nodes & 8,391 & 4,573 & 8,285 & 3,725 \\
+ &  & Time (s) & 1.40 & 2.35 & 2.05 & 2.20 \\
+\addlinespace[3pt]
+100 stocks & 6 & Nodes & 86,363 & 43,061 & 82,871 & 30,231 \\
+ &  & Time (s) & 14.22 & 19.43 & 20.42 & 17.18 \\
+\addlinespace[3pt]
+100 stocks & 8 & Nodes & 948,077 & 456,831 & 891,655 & 322,659 \\
+ &  & Time (s) & 157.88 & 183.95 & 221.24 & 155.19 \\
+\addlinespace[3pt]
+100 stocks & 10 & Nodes & 7,825,151 & 3,654,187 & 7,091,639$^{\dagger}$ & 2,529,785 \\
+ &  & Time (s) & 1321.89 & 1411.65 & 1800.00$^{\dagger}$ & 1181.63 \\
+\addlinespace[3pt]
+\bottomrule\end{tabular}\end{table}

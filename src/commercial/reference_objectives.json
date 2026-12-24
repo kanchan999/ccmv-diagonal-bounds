@@ -1,0 +1,45 @@
+{
+  "Scope": "Consistency reference from the completed unrestricted M1 campaign; not a substitute for solver feasibility or termination checks.",
+  "Rows": [
+    {
+      "N": 50,
+      "K": 4,
+      "Objective": 1.7742683006479716
+    },
+    {
+      "N": 50,
+      "K": 6,
+      "Objective": 1.6265168105619225
+    },
+    {
+      "N": 50,
+      "K": 8,
+      "Objective": 1.5692067982437283
+    },
+    {
+      "N": 50,
+      "K": 10,
+      "Objective": 1.5373435377749989
+    },
+    {
+      "N": 100,
+      "K": 4,
+      "Objective": 1.6360417004210657
+    },
+    {
+      "N": 100,
+      "K": 6,
+      "Objective": 1.5320085452784165
+    },
+    {
+      "N": 100,
+      "K": 8,
+      "Objective": 1.4842469575003405
+    },
+    {
+      "N": 100,
+      "K": 10,
+      "Objective": 1.4460909042603212
+    }
+  ]
+}

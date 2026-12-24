@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+src/custom/*.csv
+src/custom/*.mat
+src/custom/*_meta.txt
+src/commercial/results/
+src/commercial/commercial_comparison_*/
+src/commercial/commercial_targetreturn_*/
+*.asv
+matlab_crash_dump*
+*.lic
+.env

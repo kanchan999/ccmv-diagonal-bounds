@@ -1,0 +1,70 @@
+{
+  "root_gap_correlations": {
+    "RunGapClosedPercent": -0.8375437620624624,
+    "RunRelativeGainPercent": 0.10498908041183931,
+    "PoolGapClosedPercent": -0.8614307673856945,
+    "PoolRelativeGainPercent": 0.19570358252493758
+  },
+  "time_sensitivity": {
+    "2": {
+      "common_n": 17,
+      "ratio": 1.4342894083361983,
+      "shift_10_ratio": 1.2570004232487,
+      "hard_n": 10,
+      "hard_ratio": 1.715190617521651
+    },
+    "3": {
+      "common_n": 17,
+      "ratio": 1.3731467928912198,
+      "shift_10_ratio": 1.15320284259508,
+      "hard_n": 10,
+      "hard_ratio": 1.399286967167468
+    },
+    "4": {
+      "common_n": 17,
+      "ratio": 1.5243750296244523,
+      "shift_10_ratio": 1.267808818642333,
+      "hard_n": 10,
+      "hard_ratio": 1.7302018409966204
+    }
+  },
+  "return_ranges": [
+    {
+      "Dataset": "port1",
+      "MinReturn": 0.22687844448130864,
+      "MaxReturn": 0.25483520439737195,
+      "MinSlack": 0.12687844448130864
+    },
+    {
+      "Dataset": "port2",
+      "MinReturn": 0.17715216068271872,
+      "MaxReturn": 0.19399473344672635,
+      "MinSlack": 0.07715216068271871
+    },
+    {
+      "Dataset": "port3",
+      "MinReturn": 0.25821805558229594,
+      "MaxReturn": 0.31127054342204974,
+      "MinSlack": 0.15821805558229593
+    },
+    {
+      "Dataset": "port4",
+      "MinReturn": 0.16529093563649547,
+      "MaxReturn": 0.22398545584582058,
+      "MinSlack": 0.06529093563649546
+    },
+    {
+      "Dataset": "50 stocks",
+      "MinReturn": 0.16876037392992,
+      "MaxReturn": 0.20035698675734295,
+      "MinSlack": 0.01876037392992
+    },
+    {
+      "Dataset": "100 stocks",
+      "MinReturn": 0.18797400958846294,
+      "MaxReturn": 0.20701843187896546,
+      "MinSlack": 0.03797400958846295
+    }
+  ],
+  "new_optimization_runs": 0
+}

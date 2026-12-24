@@ -1,0 +1,6 @@
+Group,Configurations,NodeChangePercent,TimeChangePercent,FewerNodes,Faster
+Ports 1-4,10,-8.3,8.7,8,1
+50 stocks,4,-3.3,15.2,3,0
+100 stocks,4,-27.3,-12.6,4,4
+All,18,-11.9,4.9,15,5
+All except 100 stocks,14,-6.9,10.5,11,1

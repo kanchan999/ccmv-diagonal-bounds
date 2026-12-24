@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite this research software and the associated paper, and credit the original work of Xu et al."
+type: software
+title: "Diagonal Lower Bounds for Cardinality-Constrained Portfolio Optimization: Scaling, Reweighting, and Computational Trade-offs"
+authors:
+  - family-names: Anup
+  - family-names: Kumar
+    given-names: Yogesh
+  - family-names: Srivastava
+    given-names: Namita
+  - family-names: Rajwar
+    given-names: Kanchan
+repository-code: "https://github.com/kanchan999/ccmv-diagonal-bounds"
+license: GPL-3.0-only

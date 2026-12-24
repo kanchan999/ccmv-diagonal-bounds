@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-24",
+  "preserved_hashes_verified": 168,
+  "single_thread_rows_verified": 144,
+  "medians_recomputed": 48,
+  "online_resource_tables_matched": 14,
+  "root_structure_checked": "All six root inverses have no zero entries and are sign-unbalanced (floating-point check).",
+  "new_optimization_runs": 0,
+  "scope": "Post-processing and package integrity only; MATLAB and commercial solvers were not executed for this release.",
+  "recorded_results_unchanged": true,
+  "main_figures": 4,
+  "supplement_figures": 6,
+  "standalone_figure_files": 9,
+  "supplement_flowchart": "Figure S1 is drawn in generated/ESM_1.tex.",
+  "matlab_source_files": 40,
+  "individual_root_searches_checked": 72,
+  "ranking_agreement_configurations": 18,
+  "all_evaluated_individual_root_return_multipliers_zero": true,
+  "covariance_matrices_with_all_off_diagonal_entries_nonzero": 6
+}

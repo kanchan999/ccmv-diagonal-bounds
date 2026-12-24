@@ -1,0 +1,247 @@
+{
+  "Configuration": {
+    "SmokeTest": false,
+    "DataPath": "C:\\Users\\2230401002\\Downloads\\IJOC_commercial_rerun_20261008\\IJOC_commercial_rerun_20261008\\data",
+    "OutputDirectory": "C:\\Users\\2230401002\\Downloads\\IJOC_commercial_rerun_20261008\\IJOC_commercial_rerun_20261008\\results",
+    "NValues": [
+      50,
+      100
+    ],
+    "KValues": [
+      4,
+      6,
+      8,
+      10
+    ],
+    "TargetReturn": 0.05,
+    "TimeLimit": 1800,
+    "OursMode": 1,
+    "RunOurs": false,
+    "RunCPLEX": true,
+    "RunGurobi": false,
+    "CPLEXExecutable": "C:\\Program Files\\IBM\\ILOG\\CPLEX_Studio_Community222\\cplex\\bin\\x64_win64\\cplex.exe",
+    "Threads": 1,
+    "RelativeGap": 0,
+    "AbsoluteGap": 0,
+    "FeasibilityTolerance": 1E-8,
+    "IntegralityTolerance": 1E-8,
+    "ValidationTolerance": 1E-6,
+    "DualTolerance": 0.1,
+    "MaxDualIterations": 10000
+  },
+  "Environment": {
+    "MATLAB": "9.14.0.2489007 (R2023a) Update 6",
+    "Computer": "PCWIN64",
+    "Toolboxes": [
+      {
+        "Name": "5G Toolbox",
+        "Version": "2.6",
+        "Release": "(R2023a)",
+        "Date": "19-Nov-2022"
+      },
+      {
+        "Name": "Antenna Toolbox",
+        "Version": "5.4",
+        "Release": "(R2023a)",
+        "Date": "19-Nov-2022"
+      },
+      {
+        "Name": "Audio Toolbox",
+        "Version": "3.4",
+        "Release": "(R2023a)",
+        "Date": "19-Nov-2022"
+      },
+      {
+        "Name": "Bioinformatics Toolbox",
+        "Version": "4.17",
+        "Release": "(R2023a)",
+        "Date": "31-Jan-2023"
+      },
+      {
+        "Name": "Communications Toolbox",
+        "Version": "8.0",
+        "Release": "(R2023a)",
+        "Date": "19-Nov-2022"
+      },
+      {
+        "Name": "Computer Vision Toolbox",
+        "Version": "10.4",
+        "Release": "(R2023a)",
+        "Date": "19-Nov-2022"
+      },
+      {
+        "Name": "Control System Toolbox",
+        "Version": "10.13",
+        "Release": "(R2023a)",
+        "Date": "19-Nov-2022"
+      },
+      {
+        "Name": "Curve Fitting Toolbox",
+        "Version": "3.9",
+        "Release": "(R2023a)",
+        "Date": "19-Nov-2022"
+      },
+      {
+        "Name": "DSP System Toolbox",
+        "Version": "9.16",
+        "Release": "(R2023a)",
+        "Date": "19-Nov-2022"
+      },
+      {
+        "Name": "Deep Learning Toolbox",
+        "Version": "14.6",
+        "Release": "(R2023a)",
+        "Date": "19-Nov-2022"
+      },
+      {
+        "Name": "Fixed-Point Designer",
+        "Version": "7.6",
+        "Release": "(R2023a)",
+        "Date": "19-Nov-2022"
+      },
+      {
+        "Name": "Fuzzy Logic Toolbox",
+        "Version": "3.1",
+        "Release": "(R2023a)",
+        "Date": "19-Nov-2022"
+      },
+      {
+        "Name": "GPU Coder",
+        "Version": "2.5",
+        "Release": "(R2023a)",
+        "Date": "19-Nov-2022"
+      },
+      {
+        "Name": "Global Optimization Toolbox",
+        "Version": "4.8.1",
+        "Release": "(R2023a)",
+        "Date": "19-Nov-2022"
+      },
+      {
+        "Name": "Image Processing Toolbox",
+        "Version": "11.7",
+        "Release": "(R2023a)",
+        "Date": "19-Nov-2022"
+      },
+      {
+        "Name": "Lidar Toolbox",
+        "Version": "2.3",
+        "Release": "(R2023a)",
+        "Date": "19-Nov-2022"
+      },
+      {
+        "Name": "MATLAB",
+        "Version": "9.14",
+        "Release": "(R2023a)",
+        "Date": "19-Nov-2022"
+      },
+      {
+        "Name": "MATLAB Coder",
+        "Version": "5.6",
+        "Release": "(R2023a)",
+        "Date": "19-Nov-2022"
+      },
+      {
+        "Name": "Optimization Toolbox",
+        "Version": "9.5",
+        "Release": "(R2023a)",
+        "Date": "19-Nov-2022"
+      },
+      {
+        "Name": "Parallel Computing Toolbox",
+        "Version": "7.8",
+        "Release": "(R2023a)",
+        "Date": "19-Nov-2022"
+      },
+      {
+        "Name": "Partial Differential Equation Toolbox",
+        "Version": "3.10",
+        "Release": "(R2023a)",
+        "Date": "19-Nov-2022"
+      },
+      {
+        "Name": "RF Blockset",
+        "Version": "8.5",
+        "Release": "(R2023a)",
+        "Date": "19-Nov-2022"
+      },
+      {
+        "Name": "RF Toolbox",
+        "Version": "4.5",
+        "Release": "(R2023a)",
+        "Date": "19-Nov-2022"
+      },
+      {
+        "Name": "Reinforcement Learning Toolbox",
+        "Version": "2.4",
+        "Release": "(R2023a)",
+        "Date": "19-Nov-2022"
+      },
+      {
+        "Name": "Signal Processing Toolbox",
+        "Version": "9.2",
+        "Release": "(R2023a)",
+        "Date": "19-Nov-2022"
+      },
+      {
+        "Name": "SimBiology",
+        "Version": "6.4.1",
+        "Release": "(R2023a)",
+        "Date": "19-Nov-2022"
+      },
+      {
+        "Name": "Simscape",
+        "Version": "5.5",
+        "Release": "(R2023a)",
+        "Date": "19-Nov-2022"
+      },
+      {
+        "Name": "Simscape Electrical",
+        "Version": "7.9",
+        "Release": "(R2023a)",
+        "Date": "19-Nov-2022"
+      },
+      {
+        "Name": "Simulink",
+        "Version": "10.7",
+        "Release": "(R2023a)",
+        "Date": "19-Nov-2022"
+      },
+      {
+        "Name": "Simulink Coder",
+        "Version": "9.9",
+        "Release": "(R2023a)",
+        "Date": "19-Nov-2022"
+      },
+      {
+        "Name": "Statistics and Machine Learning Toolbox",
+        "Version": "12.5",
+        "Release": "(R2023a)",
+        "Date": "19-Nov-2022"
+      },
+      {
+        "Name": "Symbolic Math Toolbox",
+        "Version": "9.3",
+        "Release": "(R2023a)",
+        "Date": "19-Nov-2022"
+      },
+      {
+        "Name": "Text Analytics Toolbox",
+        "Version": "1.10",
+        "Release": "(R2023a)",
+        "Date": "19-Nov-2022"
+      },
+      {
+        "Name": "Wavelet Toolbox",
+        "Version": "6.3",
+        "Release": "(R2023a)",
+        "Date": "19-Nov-2022"
+      }
+    ],
+    "CreatedAt": "10-Oct-2026 20:54:06",
+    "GurobiInterface": "C:\\gurobi1303\\win64\\matlab\\gurobi.mexw64",
+    "CPLEXExecutable": "C:\\Program Files\\IBM\\ILOG\\CPLEX_Studio_Community222\\cplex\\bin\\x64_win64\\cplex.exe",
+    "Timing": "WallTime includes setup/invocation/validation; data preprocessing separate",
+    "ThreadNote": "Commercial Threads is explicit; MATLAB/BLAS threading is not changed"
+  }
+}
